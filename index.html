@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartita 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Georgia, serif;
+  background:linear-gradient(180deg,#fde2e4,#fadadd);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* PANTALLAS */
+.screen{display:none;}
+.screen.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+/* ===== SOBRE ===== */
+.envelope{
+  width:300px;
+  height:200px;
+  background:#f8a5b6;
+  border-radius:12px;
+  position:relative;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  width:0;height:0;
+  border-left:150px solid transparent;
+  border-right:150px solid transparent;
+  border-top:100px solid #f48fb1;
+  transform-origin:top;
+  transition:transform 1s ease;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+.envelope span{
+  position:relative;
+  z-index:2;
+  color:white;
+  font-size:1.2em;
+}
+
+.envelope.open span{
+  opacity:0;
+  transition:opacity 0.4s ease;
+}
+
+/* ===== CARTA ===== */
+#letter{
+  position:absolute;
+  bottom:-100%;
+  background:white;
+  width:90%;
+  max-width:380px;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  transition:bottom 1.2s ease;
+  max-height:85vh;
+  overflow-y:auto;
+}
+
+#letter.show{bottom:5%;}
+
+h1{color:#c2185b;}
+p{
+  white-space:pre-line;
+  line-height:1.55;
+  color:#444;
+}
+
+.cats{
+  font-size:55px;
+  margin:15px 0;
+}
+
+/* BOTONES */
+button{
+  margin:15px auto;
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:#e91e63;
+  color:white;
+  font-size:1.1em;
+}
+
+/* ===== TERMÓMETRO ===== */
+.thermometer{
+  width:70px;
+  height:320px;
+  border:4px solid #e91e63;
+  border-radius:40px;
+  position:relative;
+  margin:20px auto;
+}
+
+.fill{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:0;
+  background:#e91e63;
+  border-radius:0 0 35px 35px;
+  transition:height 3s ease;
+}
+
+/* EXPLOSIÓN */
+.particle{
+  position:absolute;
+  font-size:28px;
+  animation:explode 2.5s ease forwards;
+}
+
+@keyframes explode{
+  from{opacity:1;transform:translate(0,0) scale(1);}
+  to{
+    opacity:0;
+    transform:
+      translate(
+        calc(-200px + 400px * var(--x)),
+        calc(-200px + 400px * var(--y))
+      )
+      scale(1.6);
+  }
+}
+
+/* FINAL */
+#finalButtons button{
+  font-size:1.3em;
+  padding:18px 40px;
+  margin:20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="amor-de-papel.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INICIO -->
+<div id="start" class="screen active">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <span>Abrir cartita 💌</span>
+  </div>
+</div>
+
+<!-- CARTA -->
+<div id="letter">
+<h1>Mi gianubu hermoso 💖</h1>
+<div class="cats">🐈‍⬛ 💞 🐈</div>
+
+<p>
+Mi gianubu hermoso, te amo como no tienes idea, eres alguien precioso! Hice esta cartita para ti, ya que no solo en fechas "importantes" se puede ser romántico, quiero expresarte tanto amor, pero el día de hoy quiero hablar de cositas un poco distintas.
+
+Dije que sería más directo, así que el día hoy preferi hablar de temas que me suelen costar el decir directamente jsjs mi amorcito.... no sabes lo mucho que me vuelves loco, de verdad, cada que te veo solo pienso, oh! Que chico tan hermoso! Tu me alocas!
+
+Cada que te veo tengo ganas de besuquearte! De amarte y de manosearte! Jsjsjs
+
+se que no lo digo muy seguido, pero tu me prendes demasiado, me haces sentir cosas que jamás había sentido y me haces querer hacerlo contigo mucho.
+
+es mas! Estos días me compré algunas cosillas de ropa sexy para poder modelarte!
+
+aunque mi timidez a veces me frena mucho, quiero cambiar eso y que sepas y se note que te tengo unas ganotas...
+
+Jsjs bueno amorcito, eso es todo en la cartita de hoy!
+Te amooo! Y también te deseo mucho mi chico guapisimo!
+</p>
+
+<button onclick="irTermometro()">Cerrar cartita 💖</button>
+</div>
+
+<!-- TERMÓMETRO -->
+<div id="thermo" class="screen">
+<h1>Todo lo que siento por ti 💗</h1>
+
+<div class="thermometer">
+  <div class="fill" id="fill"></div>
+</div>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="screen">
+<h1>💖🔥💖🔥💖</h1>
+<div id="finalButtons">
+  <button onclick="location.reload()">Volver al inicio</button>
+  <button>Quedarse aquí 💞</button>
+</div>
+</div>
+
+<script>
+const envelope=document.getElementById("envelope");
+const letter=document.getElementById("letter");
+const music=document.getElementById("music");
+music.volume=0.01;
+
+envelope.onclick=()=>{
+  envelope.classList.add("open");
+  music.currentTime=0;
+  music.play().catch(()=>{});
+  fadeIn();
+  setTimeout(()=>letter.classList.add("show"),800);
+};
+
+function fadeIn(){
+  let v=music.volume;
+  let i=setInterval(()=>{
+    if(v<0.6){v+=0.02;music.volume=v;}
+    else clearInterval(i);
+  },200);
+}
+
+function fadeOut(){
+  let i=setInterval(()=>{
+    if(music.volume>0){music.volume-=0.02;}
+    else{music.pause();clearInterval(i);}
+  },200);
+}
+
+function irTermometro(){
+  fadeOut();
+  letter.style.display="none";
+  document.getElementById("start").style.display="none";
+  document.getElementById("thermo").classList.add("active");
+
+  setTimeout(()=>{document.getElementById("fill").style.height="100%";},300);
+  setTimeout(explosion,3500);
+}
+
+function explosion(){
+  const cx=window.innerWidth/2;
+  const cy=window.innerHeight/2;
+
+  for(let i=0;i<90;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.innerHTML=Math.random()>0.5?"💖":"🔥";
+    p.style.left=cx+"px";
+    p.style.top=cy+"px";
+    p.style.setProperty("--x",Math.random());
+    p.style.setProperty("--y",Math.random());
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),2500);
+  }
+
+  document.getElementById("thermo").style.display="none";
+  setTimeout(()=>{document.getElementById("final").classList.add("active");},1200);
+}
+</script>
+
+</body>
+</html>
